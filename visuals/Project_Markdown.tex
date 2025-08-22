@@ -1,0 +1,1070 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={R Graduate Project},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{R Graduate Project}
+\author{}
+\date{\vspace{-2.5em}2025-08-21}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{R Graduate Project Lead}\label{r-graduate-project-lead}
+
+\section{Project B : Lead
+Concentration}\label{project-b-lead-concentration}
+
+\subsection{Project Reading}\label{project-reading}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# setting working directory}
+\FunctionTok{setwd}\NormalTok{(}\StringTok{"\textasciitilde{}/Desktop/R\_analysis/Projects/Omnigenics/mini\_project/data/"}\NormalTok{)}
+
+\CommentTok{\# Loading lead dataset}
+\NormalTok{lead\_data }\OtherTok{\textless{}{-}} \FunctionTok{load}\NormalTok{(}\StringTok{"\textasciitilde{}/Desktop/R\_analysis/Projects/Omnigenics/mini\_project/data/lead1.RData"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Packages installation}
+\CommentTok{\# Install multiple packages in one go}
+\CommentTok{\# install.packages("skimr", "ggplot2", "tidyr", "dplyr", "car")}
+\CommentTok{\# Loading libraries}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(skimr)}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.4     v readr     2.1.5
+## v forcats   1.0.0     v stringr   1.5.1
+## v lubridate 1.9.4     v tibble    3.2.1
+## v purrr     1.0.4     v tidyr     1.3.1
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(tidyr)}
+\FunctionTok{library}\NormalTok{(car)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: carData
+## 
+## Attaching package: 'car'
+## 
+## The following object is masked from 'package:dplyr':
+## 
+##     recode
+## 
+## The following object is masked from 'package:purrr':
+## 
+##     some
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 0 Data Reading}
+\CommentTok{\# Previewing data}
+\FunctionTok{head}\NormalTok{(lead) }\CommentTok{\# displays the first 6 observations}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Id Area       Age Sex Iqf Lead_type Ld72 Ld73 Totyrs MAXFWT Exposed
+## 1 101    3 11.083333   1  70         1   25   18     11     72       0
+## 2 102    3  9.416667   1  85         1   31   28      6     61       0
+## 3 103    3 11.083333   1  86         1   30   29      5     49       0
+## 4 104    2  6.916667   1  76         1   29   30      5     48       0
+## 5 105    1 11.250000   1  84         1    2   34     11     51       0
+## 6 106    2  6.500000   1  96         1   29   25      6     49       0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{View}\NormalTok{(lead)}
+\FunctionTok{str}\NormalTok{(lead) }\CommentTok{\# structure of the dataset}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 'data.frame':    102 obs. of  11 variables:
+##  $ Id       : int  101 102 103 104 105 106 107 108 109 110 ...
+##  $ Area     : int  3 3 3 2 1 2 3 1 2 2 ...
+##  $ Age      : num  11.08 9.42 11.08 6.92 11.25 ...
+##  $ Sex      : int  1 1 1 1 1 1 1 2 2 1 ...
+##  $ Iqf      : int  70 85 86 76 84 96 94 56 115 97 ...
+##  $ Lead_type: int  1 1 1 1 1 1 1 1 1 1 ...
+##  $ Ld72     : int  25 31 30 29 2 29 25 24 24 31 ...
+##  $ Ld73     : int  18 28 29 30 34 25 24 15 16 24 ...
+##  $ Totyrs   : int  11 6 5 5 11 6 6 15 7 7 ...
+##  $ MAXFWT   : int  72 61 49 48 51 49 50 58 50 51 ...
+##  $ Exposed  : num  0 0 0 0 0 0 0 0 0 0 ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Glimpse of the data}
+\FunctionTok{glimpse}\NormalTok{(lead)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 102
+## Columns: 11
+## $ Id        <int> 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, ~
+## $ Area      <int> 3, 3, 3, 2, 1, 2, 3, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 1, 1, 1, ~
+## $ Age       <dbl> 11.083333, 9.416667, 11.083333, 6.916667, 11.250000, 6.50000~
+## $ Sex       <int> 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, ~
+## $ Iqf       <int> 70, 85, 86, 76, 84, 96, 94, 56, 115, 97, 77, 128, 99, 80, 11~
+## $ Lead_type <int> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ~
+## $ Ld72      <int> 25, 31, 30, 29, 2, 29, 25, 24, 24, 31, 21, 29, 32, 36, 30, 2~
+## $ Ld73      <int> 18, 28, 29, 30, 34, 25, 24, 15, 16, 24, 19, 27, 29, 32, 25, ~
+## $ Totyrs    <int> 11, 6, 5, 5, 11, 6, 6, 15, 7, 7, 12, 10, 12, 12, 10, 10, 15,~
+## $ MAXFWT    <int> 72, 61, 49, 48, 51, 49, 50, 58, 50, 51, 59, 65, 57, 53, 74, ~
+## $ Exposed   <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Skimming through the data}
+\NormalTok{skimr}\SpecialCharTok{::}\FunctionTok{skim}\NormalTok{(lead)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}ll@{}}
+\caption{Data summary}\tabularnewline
+\toprule\noalign{}
+\endfirsthead
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Name & lead \\
+Number of rows & 102 \\
+Number of columns & 11 \\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \\
+Column type frequency: & \\
+numeric & 11 \\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \\
+Group variables & None \\
+\end{longtable}
+
+\textbf{Variable type: numeric}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1505}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1075}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1505}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0645}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p25
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p50
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p75
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hist
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Id & 0 & 1.00 & 205.30 & 118.57 & 101.00 & 126.25 & 151.50 & 213.75 &
+505.00 & ▇▂▁▂▁ \\
+Area & 0 & 1.00 & 1.64 & 0.73 & 1.00 & 1.00 & 1.00 & 2.00 & 3.00 &
+▇▁▆▁▂ \\
+Age & 0 & 1.00 & 9.05 & 3.52 & 3.75 & 6.38 & 8.67 & 12.06 & 15.92 &
+▇▇▅▆▅ \\
+Sex & 0 & 1.00 & 1.38 & 0.49 & 1.00 & 1.00 & 1.00 & 2.00 & 2.00 &
+▇▁▁▁▅ \\
+Iqf & 0 & 1.00 & 91.91 & 14.36 & 50.00 & 82.25 & 91.50 & 100.75 & 141.00
+& ▁▆▇▂▁ \\
+Lead\_type & 0 & 1.00 & 1.24 & 0.43 & 1.00 & 1.00 & 1.00 & 1.00 & 2.00 &
+▇▁▁▁▂ \\
+Ld72 & 0 & 1.00 & 34.17 & 17.28 & 1.00 & 24.00 & 31.00 & 38.00 & 99.00 &
+▂▇▂▁▁ \\
+Ld73 & 0 & 1.00 & 31.58 & 10.77 & 15.00 & 24.00 & 28.00 & 38.00 & 58.00
+& ▅▇▃▃▂ \\
+Totyrs & 0 & 1.00 & 6.73 & 3.37 & 1.00 & 4.00 & 6.00 & 9.00 & 15.00 &
+▃▇▃▃▁ \\
+MAXFWT & 19 & 0.81 & 52.05 & 12.90 & 13.00 & 47.00 & 52.00 & 59.00 &
+84.00 & ▁▁▇▅▁ \\
+Exposed & 0 & 1.00 & 0.24 & 0.43 & 0.00 & 0.00 & 0.00 & 0.00 & 1.00 &
+▇▁▁▁▂ \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# summary stats}
+\FunctionTok{summary}\NormalTok{(lead)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        Id             Area            Age              Sex       
+##  Min.   :101.0   Min.   :1.000   Min.   : 3.750   Min.   :1.000  
+##  1st Qu.:126.2   1st Qu.:1.000   1st Qu.: 6.375   1st Qu.:1.000  
+##  Median :151.5   Median :1.000   Median : 8.667   Median :1.000  
+##  Mean   :205.3   Mean   :1.637   Mean   : 9.054   Mean   :1.382  
+##  3rd Qu.:213.8   3rd Qu.:2.000   3rd Qu.:12.062   3rd Qu.:2.000  
+##  Max.   :505.0   Max.   :3.000   Max.   :15.917   Max.   :2.000  
+##                                                                  
+##       Iqf           Lead_type          Ld72            Ld73      
+##  Min.   : 50.00   Min.   :1.000   Min.   : 1.00   Min.   :15.00  
+##  1st Qu.: 82.25   1st Qu.:1.000   1st Qu.:24.00   1st Qu.:24.00  
+##  Median : 91.50   Median :1.000   Median :31.00   Median :28.00  
+##  Mean   : 91.91   Mean   :1.235   Mean   :34.17   Mean   :31.58  
+##  3rd Qu.:100.75   3rd Qu.:1.000   3rd Qu.:38.00   3rd Qu.:38.00  
+##  Max.   :141.00   Max.   :2.000   Max.   :99.00   Max.   :58.00  
+##                                                                  
+##      Totyrs           MAXFWT         Exposed      
+##  Min.   : 1.000   Min.   :13.00   Min.   :0.0000  
+##  1st Qu.: 4.000   1st Qu.:47.00   1st Qu.:0.0000  
+##  Median : 6.000   Median :52.00   Median :0.0000  
+##  Mean   : 6.725   Mean   :52.05   Mean   :0.2353  
+##  3rd Qu.: 9.000   3rd Qu.:59.00   3rd Qu.:0.0000  
+##  Max.   :15.000   Max.   :84.00   Max.   :1.0000  
+##                   NA's   :19
+\end{verbatim}
+
+\subsection{Descriptive statistics}\label{descriptive-statistics}
+
+\begin{itemize}
+\tightlist
+\item
+  Summarize your data and calculate the following: mean, median,
+  minimum, maximum, first and third quartile (for each variable).
+\item
+  For the categorical variable existing, calculate a frequency table
+\item
+  Calculate the correlation coefficient (MAXWT and Ld72) and (MAXWT and
+  Ld73)
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Descriptive statistics}
+
+\FunctionTok{summary}\NormalTok{(lead, c[}\StringTok{"Area"}\NormalTok{, }\StringTok{"Age"}\NormalTok{, }\StringTok{"Sex"}\NormalTok{, }\StringTok{"Iqf"}\NormalTok{, }\StringTok{"Lead\_type"}\NormalTok{, }\StringTok{"Ld72"}\NormalTok{, }\StringTok{"Ld73"}\NormalTok{, }\StringTok{"Totyrs"}\NormalTok{, }\StringTok{"MAXFWT"}\NormalTok{, }\StringTok{"Exposed"}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        Id             Area            Age              Sex       
+##  Min.   :101.0   Min.   :1.000   Min.   : 3.750   Min.   :1.000  
+##  1st Qu.:126.2   1st Qu.:1.000   1st Qu.: 6.375   1st Qu.:1.000  
+##  Median :151.5   Median :1.000   Median : 8.667   Median :1.000  
+##  Mean   :205.3   Mean   :1.637   Mean   : 9.054   Mean   :1.382  
+##  3rd Qu.:213.8   3rd Qu.:2.000   3rd Qu.:12.062   3rd Qu.:2.000  
+##  Max.   :505.0   Max.   :3.000   Max.   :15.917   Max.   :2.000  
+##                                                                  
+##       Iqf           Lead_type          Ld72            Ld73      
+##  Min.   : 50.00   Min.   :1.000   Min.   : 1.00   Min.   :15.00  
+##  1st Qu.: 82.25   1st Qu.:1.000   1st Qu.:24.00   1st Qu.:24.00  
+##  Median : 91.50   Median :1.000   Median :31.00   Median :28.00  
+##  Mean   : 91.91   Mean   :1.235   Mean   :34.17   Mean   :31.58  
+##  3rd Qu.:100.75   3rd Qu.:1.000   3rd Qu.:38.00   3rd Qu.:38.00  
+##  Max.   :141.00   Max.   :2.000   Max.   :99.00   Max.   :58.00  
+##                                                                  
+##      Totyrs           MAXFWT         Exposed      
+##  Min.   : 1.000   Min.   :13.00   Min.   :0.0000  
+##  1st Qu.: 4.000   1st Qu.:47.00   1st Qu.:0.0000  
+##  Median : 6.000   Median :52.00   Median :0.0000  
+##  Mean   : 6.725   Mean   :52.05   Mean   :0.2353  
+##  3rd Qu.: 9.000   3rd Qu.:59.00   3rd Qu.:0.0000  
+##  Max.   :15.000   Max.   :84.00   Max.   :1.0000  
+##                   NA's   :19
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# summary lead() calculates summary statistics of each of the variable}
+
+\CommentTok{\# Categorical variable}
+\CommentTok{\# Calculating frequency table for categorical value}
+\CommentTok{\# Lets mutate the 1 and 2 into male and female}
+\NormalTok{lead }\OtherTok{\textless{}{-}}\NormalTok{ lead }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Sex =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{    Sex }\SpecialCharTok{==} \DecValTok{1}  \SpecialCharTok{\textasciitilde{}} \StringTok{"Male"}\NormalTok{,}
+\NormalTok{    Sex }\SpecialCharTok{==} \DecValTok{2} \SpecialCharTok{\textasciitilde{}} \StringTok{"Female"}\NormalTok{,}
+    \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}} \ConstantTok{NA\_character\_}
+\NormalTok{  ))}
+\FunctionTok{table}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{Sex) }\CommentTok{\# Displays totality of the sex variable}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Female   Male 
+##     39     63
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calculating Correlation coefficients}
+\CommentTok{\# Insights into linear relationship between variables}
+\CommentTok{\# Replacing NA values in MAXFWT with 0}
+\NormalTok{lead}\SpecialCharTok{$}\NormalTok{MAXFWT[}\FunctionTok{is.na}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT)] }\OtherTok{\textless{}{-}} \DecValTok{0}
+
+\FunctionTok{cor}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT, lead}\SpecialCharTok{$}\NormalTok{Ld72)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] -0.1319708
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT, lead}\SpecialCharTok{$}\NormalTok{Ld73)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] -0.2091168
+\end{verbatim}
+
+\subsection{2. Graphics}\label{graphics}
+
+\begin{itemize}
+\tightlist
+\item
+  Generate a bar chart of a categorical variable for the gender (Sex
+  parameter).
+\item
+  Generate a bar chart graph with mean MAXWT in males and females
+\item
+  Make a histogram of a continuous variable: ``age'' as well as
+  ``MAXWT''.
+\item
+  Make a scatterplot of 2 continuous variables Ld72 and MAXWT, and add
+  the regression lines for each gender
+\item
+  Make a boxplot of age and a separate boxplots per Ld72 and per Ld73
+  (as.factors).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Generating a bar chart for the categorical variable gender sex parameter}
+
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ lead, }\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Sex)) }\SpecialCharTok{+} \CommentTok{\# Using ggplot}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{fill =} \StringTok{"blue"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Generate a bar graph chart with mean MAXFT in males and females}
+\CommentTok{\# Mean MAXFT by gender}
+\NormalTok{lead }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(Sex) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_maxfwt =} \FunctionTok{mean}\NormalTok{(MAXFWT, }\AttributeTok{na.rm=}\ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Sex, }\AttributeTok{y=}\NormalTok{mean\_maxfwt, }\AttributeTok{fill=}\NormalTok{Sex)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Generate a histogram of age and MAXFT}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ lead, }\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Age)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{binwidth =} \DecValTok{1}\NormalTok{, }\AttributeTok{fill =} \StringTok{"darkgreen"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Histogram for MAXFT}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ lead, }\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ MAXFWT)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{binwidth =} \DecValTok{5}\NormalTok{, }\AttributeTok{fill =} \StringTok{"darkred"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Scatterplot plus regression lines}
+\CommentTok{\# Make a scatterplot of 2 continuous variables Ld72 and MAXWT, and add the regression lines for each gender}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ lead, }\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{Ld72, }\AttributeTok{y =}\NormalTok{ MAXFWT, }\AttributeTok{color =}\NormalTok{ Sex)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se=}\ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-5.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Make a boxplot of age  and a separate boxplots per Ld72 and per Ld73 (as.factors)}
+\FunctionTok{ggplot}\NormalTok{(lead, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\FunctionTok{factor}\NormalTok{(}\DecValTok{1}\NormalTok{), }\AttributeTok{y=}\NormalTok{Age)) }\SpecialCharTok{+} \FunctionTok{geom\_boxplot}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-6.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(lead, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\FunctionTok{factor}\NormalTok{(Ld72), }\AttributeTok{y=}\NormalTok{MAXFWT)) }\SpecialCharTok{+} \FunctionTok{geom\_boxplot}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-7.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(lead, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\FunctionTok{factor}\NormalTok{(Ld73), }\AttributeTok{y=}\NormalTok{MAXFWT)) }\SpecialCharTok{+} \FunctionTok{geom\_boxplot}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-5-8.pdf}
+
+\subsection{3 .Outlier detection}\label{outlier-detection}
+
+\begin{itemize}
+\tightlist
+\item
+  Explore the data for any existing outliers, identify them (do NOT
+  remove them if found).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT, }\AttributeTok{main=}\StringTok{"MAXFWT outliers"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-6-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{Age, }\AttributeTok{main=}\StringTok{"Age outliers"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-6-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{which}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT }\SpecialCharTok{\textgreater{}} \FunctionTok{quantile}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT, }\FloatTok{0.75}\NormalTok{) }\SpecialCharTok{+} \FloatTok{1.5}\SpecialCharTok{*}\FunctionTok{IQR}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## integer(0)
+\end{verbatim}
+
+\subsection{4 Testing for normality/ homoscedasticity (for all features
+mentioned
+above)}\label{testing-for-normality-homoscedasticity-for-all-features-mentioned-above}
+
+\begin{itemize}
+\tightlist
+\item
+  Check the normality using two methods
+\item
+  Check the homoscedasticity using two methods.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 4.0}
+\CommentTok{\# Normality and Homoscedacity}
+\CommentTok{\# Normality}
+\CommentTok{\#assumption that a dataset or the errors in a model are normally distributed}
+\FunctionTok{shapiro.test}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT)   }\CommentTok{\# test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Shapiro-Wilk normality test
+## 
+## data:  lead$MAXFWT
+## W = 0.84078, p-value = 4.263e-09
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{qqnorm}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT); }\FunctionTok{qqline}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{MAXFWT)  }
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-7-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Homoscedasticity means that the variance of the error terms (residuals) in a regression model is constant across all levels of the independent variables}
+\FunctionTok{bartlett.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead)   }\CommentTok{\# if normal}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Bartlett test of homogeneity of variances
+## 
+## data:  MAXFWT by Sex
+## Bartlett's K-squared = 0.72478, df = 1, p-value = 0.3946
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{leveneTest}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead)      }\CommentTok{\# robust test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in leveneTest.default(y = y, group = group, ...): group coerced to
+## factor.
+\end{verbatim}
+
+\begin{verbatim}
+## Levene's Test for Homogeneity of Variance (center = median)
+##        Df F value Pr(>F)
+## group   1  1.0844 0.3002
+##       100
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(lead, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Sex, }\AttributeTok{y =}\NormalTok{ MAXFWT, }\AttributeTok{fill =}\NormalTok{ Sex)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Checking Homoscedasticity"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Finger{-}Wrist Tapping (MAXFWT)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-7-2.pdf}
+
+\subsection{5 Statistical Inference}\label{statistical-inference}
+
+\begin{itemize}
+\tightlist
+\item
+  Calculate the 90\%, 95\%, 99\% confidence interval for the means of
+  MAXWT per each gender.
+\item
+  How would you describe those inferences and what do you observe in
+  terms of the interval width when request higher confidence (i.e.~99\%
+  C.I.)?
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Confidence intervals per gender}
+\FunctionTok{t.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead, }\AttributeTok{conf.level=}\FloatTok{0.90}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  MAXFWT by Sex
+## t = 1.204, df = 88.31, p-value = 0.2318
+## alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+## 90 percent confidence interval:
+##  -2.121043 13.266342
+## sample estimates:
+## mean in group Female   mean in group Male 
+##             45.79487             40.22222
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead, }\AttributeTok{conf.level=}\FloatTok{0.95}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  MAXFWT by Sex
+## t = 1.204, df = 88.31, p-value = 0.2318
+## alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+## 95 percent confidence interval:
+##  -3.624801 14.770101
+## sample estimates:
+## mean in group Female   mean in group Male 
+##             45.79487             40.22222
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead, }\AttributeTok{conf.level=}\FloatTok{0.99}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  MAXFWT by Sex
+## t = 1.204, df = 88.31, p-value = 0.2318
+## alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+## 99 percent confidence interval:
+##  -6.61223 17.75753
+## sample estimates:
+## mean in group Female   mean in group Male 
+##             45.79487             40.22222
+\end{verbatim}
+
+The Welch t-test shows no significant difference between sexes for
+MAXFWT. The mean for females is higher, but the confidence intervals all
+cross 0. As the confidence level increases, the interval widens,
+reflecting greater certainty at the cost of precision.
+
+\subsection{6 Hypothesis testing}\label{hypothesis-testing}
+
+\begin{itemize}
+\tightlist
+\item
+  We hypothesis that MAXWT is different between male vs female. Assuming
+  normality and homoscedasticity, can you test this hypothesis using
+  statistical hypothesis framework
+\item
+  Assess whether the previous test assumptions have been meet for the
+  test.
+\item
+  We hypothesis that MAXWT is ``lower'' in the group receiving Ld72
+  \textgreater{} 40 compared to the control Ld72 =\textless{} 40. Can
+  you test this hypothesis assuming heteroscedasiticy
+\item
+  Assess the previous test assumption *We hypothesis that MAXWT is
+  different between the different Lead types with the different genders
+  (i.e.~4 groups male\_leadtype1, male\_leadtype2, female\_leadtype1,
+  female\_leadtype2). Can you perform comparison between the different
+  groups, after assessing the assumptions and performing post-hoc
+  testing (assuming normality and homoscedasticity).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Male vs female}
+\FunctionTok{t.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex, }\AttributeTok{data=}\NormalTok{lead, }\AttributeTok{var.equal=}\ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Two Sample t-test
+## 
+## data:  MAXFWT by Sex
+## t = 1.1687, df = 100, p-value = 0.2453
+## alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+## 95 percent confidence interval:
+##  -3.887745 15.033044
+## sample estimates:
+## mean in group Female   mean in group Male 
+##             45.79487             40.22222
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# MAXFWT lower in Ld72 \textgreater{} 40 vs \textless{}= 40}
+\NormalTok{lead}\SpecialCharTok{$}\NormalTok{Group72 }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{Ld72 }\SpecialCharTok{\textgreater{}} \DecValTok{40}\NormalTok{, }\StringTok{"High"}\NormalTok{, }\StringTok{"Low"}\NormalTok{)}
+\FunctionTok{t.test}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Group72, }\AttributeTok{data=}\NormalTok{lead, }\AttributeTok{var.equal=}\ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  MAXFWT by Group72
+## t = -1.9433, df = 38.217, p-value = 0.05938
+## alternative hypothesis: true difference in means between group High and group Low is not equal to 0
+## 95 percent confidence interval:
+##  -20.871772   0.424881
+## sample estimates:
+## mean in group High  mean in group Low 
+##           34.43478           44.65823
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2{-}way comparison: gender × leadtype}
+\NormalTok{anova\_model }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex }\SpecialCharTok{*}\NormalTok{ Group72, }\AttributeTok{data=}\NormalTok{lead)}
+\FunctionTok{summary}\NormalTok{(anova\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##             Df Sum Sq Mean Sq F value Pr(>F)  
+## Sex          1    748   748.0   1.390 0.2413  
+## Group72      1   1586  1586.0   2.946 0.0892 .
+## Sex:Group72  1    435   434.7   0.808 0.3710  
+## Residuals   98  52751   538.3                 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{TukeyHSD}\NormalTok{(anova\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Tukey multiple comparisons of means
+##     95% family-wise confidence level
+## 
+## Fit: aov(formula = MAXFWT ~ Sex * Group72, data = lead)
+## 
+## $Sex
+##                 diff      lwr      upr     p adj
+## Male-Female -5.57265 -14.9535 3.808199 0.2413067
+## 
+## $Group72
+##              diff       lwr      upr     p adj
+## Low-High 9.349364 -1.559191 20.25792 0.0921476
+## 
+## $`Sex:Group72`
+##                               diff        lwr      upr     p adj
+## Male:High-Female:High  -13.3921569 -42.186975 15.40266 0.6185004
+## Female:Low-Female:High   1.7272727 -25.184991 28.63954 0.9983101
+## Male:Low-Female:High    -0.6811594 -27.001872 25.63955 0.9998882
+## Female:Low-Male:High    15.1194296  -2.983718 33.22258 0.1352218
+## Male:Low-Male:High      12.7109974  -4.500451 29.92245 0.2222295
+## Male:Low-Female:Low     -2.4084321 -16.241808 11.42494 0.9684971
+\end{verbatim}
+
+\subsection{Linear model}\label{linear-model}
+
+\begin{itemize}
+\tightlist
+\item
+  Fit a linear regression to the data and interpret the regression
+  coefficient (for the one of the hypotheses mentioned above)
+\item
+  Calculate and interpret a 95\% confidence interval of the regression
+  slope , (bonus)
+\item
+  Estimating the average MAXWT reduction for with increasing the lead
+  concentration (Lead73) to 100 μg /100 ml (bonus
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 7 Linear Model}
+\NormalTok{new\_data }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Ld73 =} \DecValTok{100}\NormalTok{,}
+  \AttributeTok{Age =} \FunctionTok{mean}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{Age, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{Sex =} \FunctionTok{factor}\NormalTok{(}\StringTok{"Male"}\NormalTok{, }\AttributeTok{levels =} \FunctionTok{levels}\NormalTok{(lead}\SpecialCharTok{$}\NormalTok{Sex))}
+\NormalTok{)}
+
+
+
+
+\FunctionTok{names}\NormalTok{(lead)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "Id"        "Area"      "Age"       "Sex"       "Iqf"       "Lead_type"
+##  [7] "Ld72"      "Ld73"      "Totyrs"    "MAXFWT"    "Exposed"   "Group72"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Basic model with lead concentration only}
+\NormalTok{model1 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Ld73, }\AttributeTok{data =}\NormalTok{ lead)}
+
+\CommentTok{\# Summary of the model}
+\FunctionTok{summary}\NormalTok{(model1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = MAXFWT ~ Ld73, data = lead)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -47.626  -6.126   6.473  15.698  40.017 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  56.7349     7.1019   7.989  2.4e-12 ***
+## Ld73         -0.4554     0.2130  -2.138   0.0349 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 23.04 on 100 degrees of freedom
+## Multiple R-squared:  0.04373,    Adjusted R-squared:  0.03417 
+## F-statistic: 4.573 on 1 and 100 DF,  p-value: 0.03492
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{predict}\NormalTok{(model1, }\AttributeTok{newdata =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Ld73 =} \DecValTok{100}\NormalTok{), }\AttributeTok{interval =} \StringTok{"confidence"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        fit       lwr      upr
+## 1 11.19128 -18.07153 40.45408
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Model including Sex}
+\NormalTok{model2 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Ld73 }\SpecialCharTok{+}\NormalTok{ Sex, }\AttributeTok{data =}\NormalTok{ lead)}
+
+\CommentTok{\# Summary of results}
+\FunctionTok{summary}\NormalTok{(model2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = MAXFWT ~ Ld73 + Sex, data = lead)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -49.286  -7.232   7.303  14.624  41.997 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  59.4868     7.5410   7.888 4.16e-12 ***
+## Ld73         -0.4435     0.2131  -2.081    0.040 *  
+## SexMale      -5.0652     4.6972  -1.078    0.284    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 23.02 on 99 degrees of freedom
+## Multiple R-squared:  0.05483,    Adjusted R-squared:  0.03574 
+## F-statistic: 2.872 on 2 and 99 DF,  p-value: 0.06133
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 95\% CI for all coefficients}
+\FunctionTok{confint}\NormalTok{(model2, }\AttributeTok{level =} \FloatTok{0.95}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                   2.5 %      97.5 %
+## (Intercept)  44.5238092 74.44985221
+## Ld73         -0.8663254 -0.02069518
+## SexMale     -14.3855707  4.25509240
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Model with interaction}
+\NormalTok{model3 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(MAXFWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Ld73 }\SpecialCharTok{*}\NormalTok{ Sex, }\AttributeTok{data =}\NormalTok{ lead)}
+
+\FunctionTok{summary}\NormalTok{(model3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = MAXFWT ~ Ld73 * Sex, data = lead)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -48.047  -7.096   6.338  14.395  41.163 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   49.2150    11.2036   4.393 2.83e-05 ***
+## Ld73          -0.1108     0.3428  -0.323    0.747    
+## SexMale       11.8562    14.4597   0.820    0.414    
+## Ld73:SexMale  -0.5404     0.4369  -1.237    0.219    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 22.96 on 98 degrees of freedom
+## Multiple R-squared:  0.06936,    Adjusted R-squared:  0.04087 
+## F-statistic: 2.435 on 3 and 98 DF,  p-value: 0.06938
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\CommentTok{\# Scatter plot with regression lines by Sex}
+\FunctionTok{ggplot}\NormalTok{(lead, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Ld73, }\AttributeTok{y =}\NormalTok{ MAXFWT, }\AttributeTok{color =}\NormalTok{ Sex)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.6}\NormalTok{) }\SpecialCharTok{+}                               \CommentTok{\# data points}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x) }\SpecialCharTok{+} \CommentTok{\# regression line}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Effect of Lead (Ld73) on MAXFWT by Sex"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Lead in 1973 (Ld73)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"MAXFWT"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"Sex"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Project_Markdown_files/figure-latex/unnamed-chunk-10-1.pdf}
+
+\end{document}
